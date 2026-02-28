@@ -1,0 +1,67 @@
+.display {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 20px;
+    padding: 20px 22px 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.expression {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    word-break: break-all;
+    text-align: right;
+    letter-spacing: 0.5px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.4;
+}
+
+.result {
+    font-size: 46px;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: -1px;
+    line-height: 1;
+    word-break: break-all;
+    text-align: right;
+    transition: font-size 0.15s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.result_small {
+    font-size: 32px;
+}
+
+.result_xsmall {
+    font-size: 23px;
+}
+
+/* Error shake */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-7px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(7px);
+    }
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}

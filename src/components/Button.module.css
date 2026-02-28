@@ -1,0 +1,133 @@
+.btn {
+    position: relative;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    outline: none;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Make numpad buttons taller via wrapper grid */
+:global(.numGrid) .btn {
+    height: 64px;
+    font-size: 18px;
+    border-radius: 16px;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.15s ease;
+    border-radius: inherit;
+}
+
+.btn:hover::after {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn:active {
+    transform: scale(0.91);
+}
+
+.btn:active::after {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Variants */
+.btn_num {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn_num:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.btn_op {
+    background: linear-gradient(145deg, #7c3aed, #6d28d9);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+}
+
+.btn_op:hover {
+    box-shadow: 0 6px 22px rgba(124, 58, 237, 0.6);
+    filter: brightness(1.1);
+}
+
+.btn_op.btn_active {
+    background: linear-gradient(145deg, #a78bfa, #7c3aed);
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.55), 0 6px 22px rgba(124, 58, 237, 0.4);
+}
+
+.btn_eq {
+    background: linear-gradient(145deg, #ec4899, #be185d);
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+}
+
+.btn_eq:hover {
+    box-shadow: 0 6px 22px rgba(236, 72, 153, 0.6);
+    filter: brightness(1.1);
+}
+
+.btn_clear {
+    background: linear-gradient(145deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.btn_clear:hover {
+    filter: brightness(1.1);
+}
+
+.btn_special {
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 13px;
+}
+
+.btn_special:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+/* Active state for INV button */
+.btn_special.btn_active {
+    background: rgba(124, 58, 237, 0.3);
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #c4b5fd;
+}
+
+/* Wide (zero button spans 2 cols) */
+.btn_wide {
+    border-radius: 20px;
+}
+
+/* Ripple */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleAnim 0.45s linear;
+    background: rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
